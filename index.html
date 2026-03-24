@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>לוכדת הרעיונות של ענת</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="game-screen">
+      <section class="playfield-shell">
+        <div class="playfield-top-ui">
+          <div class="title-banner">
+            <p class="banner-kicker">Anat Birthday Game</p>
+            <h1>Idea Catcher</h1>
+          </div>
+        </div>
+
+        <div class="sky-layer" aria-hidden="true"></div>
+        <div class="cloud cloud-a" aria-hidden="true"></div>
+        <div class="cloud cloud-b" aria-hidden="true"></div>
+        <div class="cloud cloud-c" aria-hidden="true"></div>
+
+        <aside class="portrait-stage">
+          <div class="portrait-frame">
+            <div class="portrait-ring"></div>
+            <img id="anat-photo" class="anat-photo hidden" alt="ענת">
+            <div id="anat-fallback" class="anat-fallback" aria-hidden="true">
+              <span>ענת</span>
+            </div>
+          </div>
+          <div class="portrait-caption">
+            <p class="caption-kicker">Hero Of The Day</p>
+            <p class="caption-name">ענת</p>
+            <p class="caption-copy">אוספת רק רעיונות ששווים להפוך למשחק</p>
+          </div>
+        </aside>
+
+        <div class="house" aria-hidden="true">
+          <div class="roof"></div>
+          <div class="attic-window"></div>
+          <div class="house-body">
+            <div class="window window-left"></div>
+            <div class="window window-right"></div>
+            <div class="door"></div>
+          </div>
+        </div>
+
+        <div class="hud-float">
+          <div class="float-chip hud-summary" aria-label="נתוני משחק">
+            <div class="hud-stats-grid">
+              <p><span>שיא</span><strong id="best-score">0</strong></p>
+              <p><span>ניקוד</span><strong id="score">0</strong></p>
+              <p><span>זמן</span><strong id="time">45</strong></p>
+              <p><span>שלב</span><strong id="level">1</strong></p>
+              <p><span>לבבות</span><strong id="lives">3</strong></p>
+              <p><span>קומבו</span><strong id="combo">x1</strong></p>
+            </div>
+          </div>
+
+          <div class="float-chip status-chip">
+            <span>סטטוס</span>
+            <strong id="status-pill" class="status-pill">ממתין להתחלה</strong>
+          </div>
+
+          <div class="float-chip progress-chip">
+            <span>התקדמות הסיבוב</span>
+            <div class="progress-meter" aria-hidden="true">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="hud-actions">
+            <button id="sound-button" class="hud-button sound-button" type="button">צליל פועל</button>
+            <button id="fullscreen-button" class="hud-button fullscreen-button" type="button">מסך מלא</button>
+          </div>
+        </div>
+
+        <div id="game-area" class="game-area" aria-label="אזור המשחק">
+          <div id="start-overlay" class="overlay start-overlay">
+            <div class="overlay-card intro-card">
+              <p class="overlay-kicker">מתחילים</p>
+              <h2>עזרו לענת לתפוס את הרעיונות הנכונים</h2>
+              <p class="overlay-copy">
+                רעיון טוב נותן ניקוד וקומבו. רעיון גנרי מוריד לב ושובר רצף.
+              </p>
+              <div class="overlay-chips">
+                <span>עכבר או מגע</span>
+                <span>180 נקודות לניצחון מושלם</span>
+              </div>
+              <button id="start-button" class="arcade-button" type="button">התחילו לשחק</button>
+            </div>
+          </div>
+
+          <div id="end-overlay" class="overlay end-overlay hidden">
+            <div class="overlay-card end-card">
+              <p class="overlay-kicker">סיום המשחק</p>
+              <h2 id="end-title">יום הולדת שמח ענת</h2>
+              <p id="end-text" class="overlay-copy"></p>
+              <div class="end-stats">
+                <span>ניקוד סופי <strong id="final-score">0</strong></span>
+                <span>קומבו שיא <strong id="final-combo">x1</strong></span>
+              </div>
+              <button id="restart-button" class="arcade-button" type="button">שחקי שוב</button>
+            </div>
+          </div>
+
+          <div id="player" class="player" aria-hidden="true">
+            <img id="player-photo" class="player-photo hidden" alt="ענת במשחק">
+            <span id="player-fallback" class="player-fallback">ענת</span>
+            <span class="player-basket">אוספת רעיונות</span>
+          </div>
+
+          <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+        </div>
+
+        <div class="ground-layer" aria-hidden="true"></div>
+        <div class="flower flower-a" aria-hidden="true"></div>
+        <div class="flower flower-b" aria-hidden="true"></div>
+        <div class="flower flower-c" aria-hidden="true"></div>
+
+        <footer class="bottom-ribbon">
+          <div class="message-wrap">
+            <p class="footer-kicker">שידור מהזירה</p>
+            <div id="message-box" class="message-box">
+              <h2>חגיגה קטנה של רעיונות</h2>
+              <p>כל רעיון טוב שווה נקודות. רעיון גנרי פוגע בלב ושובר קומבו.</p>
+            </div>
+          </div>
+
+          <div class="controls-wrap">
+            <p class="controls-copy">שליטה: עכבר או מגע</p>
+            <div class="touch-controls" aria-label="כפתורי שליטה למגע">
+              <button id="move-right-button" class="touch-button" type="button">ימינה</button>
+              <button id="move-left-button" class="touch-button" type="button">שמאלה</button>
+            </div>
+          </div>
+        </footer>
+      </section>
+    </section>
+  </main>
+
+  <template id="note-template">
+    <article class="idea-note">
+      <span class="idea-tag"></span>
+      <p class="idea-text"></p>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
