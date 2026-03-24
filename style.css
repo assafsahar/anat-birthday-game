@@ -31,6 +31,7 @@ body {
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   font-family: "Assistant", sans-serif;
   color: var(--ink);
   background: linear-gradient(180deg, #9ad9ff 0%, #dff4ff 52%, #f7ffe8 100%);
@@ -46,6 +47,7 @@ body {
 .game-screen {
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   display: block;
 }
 
@@ -875,35 +877,219 @@ body {
   }
 }
 
-@media (max-width: 760px) {
-  .game-shell {
-    padding: 0;
+@media (max-width: 900px) {
+  body {
+    overflow: hidden;
+  }
+
+  .game-screen {
+    height: 100vh;
+    height: 100dvh;
   }
 
   .playfield-shell {
-    min-height: 1040px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    border-width: 4px;
   }
 
-  .portrait-stage {
-    position: relative;
-    top: auto;
-    left: auto;
-    transform: scale(0.72);
-    transform-origin: top center;
-    padding-top: 82px;
-    margin-inline: auto;
+  .playfield-top-ui {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+  }
+
+  .title-banner {
+    max-width: 46vw;
+  }
+
+  .title-banner h1 {
+    font-size: clamp(1.2rem, 5.4vw, 2rem);
   }
 
   .hud-float {
-    position: relative;
-    top: auto;
-    right: auto;
-    width: auto;
-    margin: 12px 18px 0;
+    top: 10px;
+    right: 8px;
+    width: min(290px, 46vw);
+  }
+
+  .float-chip {
+    padding: 7px 9px;
+  }
+
+  .hud-stats-grid {
+    gap: 6px 8px;
+  }
+
+  .hud-stats-grid strong {
+    font-size: clamp(1rem, 2.4vw, 1.25rem);
+  }
+
+  .portrait-stage {
+    top: 72px;
+    left: 12px;
+    transform: scale(0.42);
+  }
+
+  .caption-copy {
+    font-size: 1.22rem;
+  }
+
+  .house {
+    width: min(360px, 54vw);
+    bottom: 104px;
+    opacity: 0.07;
+  }
+
+  .player {
+    bottom: 106px;
+    width: clamp(120px, 18vw, 148px);
+    min-height: clamp(120px, 18vw, 148px);
+  }
+
+  .player-photo,
+  .player-fallback {
+    height: calc(100% - 46px);
+  }
+
+  .player-basket {
+    font-size: 0.75rem;
+    padding: 5px 8px;
+  }
+
+  .ground-layer {
+    bottom: 78px;
+    height: 88px;
+  }
+
+  .flower {
+    bottom: 94px;
+  }
+
+  .bottom-ribbon {
+    right: 8px;
+    left: 8px;
+    bottom: 6px;
+    gap: 6px;
+  }
+
+  .message-wrap,
+  .controls-wrap {
+    padding: 5px 8px;
+  }
+
+  .message-box h2 {
+    font-size: 0.82rem;
+  }
+
+  .message-box p,
+  .controls-copy {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    overflow: hidden;
+  }
+
+  .game-screen {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .playfield-shell {
+    min-height: 100vh;
+    min-height: 100dvh;
+    border-width: 0;
+    box-shadow: none;
+  }
+
+  .playfield-top-ui {
+    justify-content: center;
+    top: 10px;
+  }
+
+  .title-banner {
+    max-width: 60vw;
+  }
+
+  .banner-kicker {
+    font-size: 0.6rem;
+    margin-bottom: 2px;
+  }
+
+  .title-banner h1 {
+    font-size: clamp(1rem, 6.2vw, 1.6rem);
+  }
+
+  .portrait-stage {
+    top: 58px;
+    left: 8px;
+    transform: scale(0.34);
+    transform-origin: top left;
+    z-index: 3;
+  }
+
+  .caption-kicker {
+    display: none;
+  }
+
+  .caption-name {
+    font-size: 1.35rem;
+  }
+
+  .caption-copy {
+    display: none;
+  }
+
+  .hud-float {
+    top: 8px;
+    right: 8px;
+    width: min(186px, 41vw);
+    gap: 3px;
+  }
+
+  .hud-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 6px;
+  }
+
+  .hud-stats-grid span {
+    font-size: 0.6rem;
+  }
+
+  .hud-stats-grid strong {
+    font-size: clamp(0.82rem, 2.8vw, 1rem);
+  }
+
+  .float-chip span {
+    font-size: 0.66rem;
+  }
+
+  .float-chip strong {
+    font-size: 0.82rem;
+  }
+
+  .status-chip,
+  .progress-chip {
+    display: none;
   }
 
   .hud-actions {
-    grid-template-columns: 1fr;
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 166px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    pointer-events: auto;
+  }
+
+  .hud-button {
+    padding: 9px 10px;
+    font-size: 0.8rem;
   }
 
   .controls-wrap {
@@ -912,59 +1098,147 @@ body {
   }
 
   .house {
-    width: min(420px, calc(100% - 30px));
-    bottom: 248px;
+    width: min(280px, 52vw);
+    bottom: 118px;
+    opacity: 0.05;
+    filter: saturate(0.65) blur(2px);
   }
 
   .roof {
-    height: 110px;
+    height: 78px;
   }
 
   .house-body {
-    height: 220px;
+    height: 162px;
   }
 
   .attic-window {
-    top: 78px;
-    width: 110px;
-    height: 88px;
+    top: 52px;
+    width: 78px;
+    height: 62px;
   }
 
   .window-left,
   .window-right {
-    top: 62px;
-    width: 82px;
-    height: 70px;
+    top: 40px;
+    width: 56px;
+    height: 50px;
   }
 
   .window-left {
-    left: 34px;
+    left: 22px;
   }
 
   .window-right {
-    right: 34px;
+    right: 22px;
   }
 
   .door {
-    width: 90px;
-    height: 118px;
+    width: 64px;
+    height: 92px;
   }
 
   .ground-layer {
-    bottom: 150px;
+    bottom: 108px;
+    height: 74px;
   }
 
   .flower {
-    bottom: 188px;
+    bottom: 124px;
   }
 
   .player {
-    bottom: 176px;
-    width: 150px;
+    bottom: 122px;
+    width: 112px;
+    min-height: 112px;
+    padding: 6px 8px 8px;
+    border-width: 4px;
+    border-radius: 28px;
+  }
+
+  .player-photo,
+  .player-fallback {
+    top: 8px;
+    width: calc(100% - 16px);
+    height: calc(100% - 40px);
+    border-radius: 20px;
+  }
+
+  .player-basket {
+    font-size: 0.66rem;
+    padding: 4px 8px;
   }
 
   .idea-note {
-    width: 148px;
+    width: min(102px, 26vw);
+    min-height: 92px;
+    padding: 8px 8px 10px;
+    border-radius: 14px;
+  }
+
+  .idea-tag {
+    padding: 4px 7px;
+    font-size: 0.64rem;
+  }
+
+  .idea-text {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    line-height: 1.16;
+  }
+
+  .bottom-ribbon {
+    grid-template-columns: minmax(0, 1fr);
+    right: 6px;
+    left: 6px;
+    bottom: max(6px, env(safe-area-inset-bottom));
+    gap: 4px;
+  }
+
+  .message-wrap,
+  .controls-wrap {
+    border-radius: 16px;
+    padding: 4px 8px;
+    background: rgba(255, 251, 242, 0.66);
+  }
+
+  .footer-kicker {
+    font-size: 0.62rem;
+    margin-bottom: 2px;
+  }
+
+  .message-box h2 {
+    font-size: 0.78rem;
+    margin-bottom: 1px;
+  }
+
+  .message-box p,
+  .controls-copy {
+    font-size: 0.68rem;
+    line-height: 1.15;
+  }
+
+  .footer-kicker {
+    display: none;
+  }
+
+  .message-wrap {
+    order: 2;
+  }
+
+  .controls-wrap {
+    order: 1;
+  }
+
+  .touch-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .touch-button {
+    padding: 10px 12px;
+    font-size: 0.9rem;
   }
 
   .touch-controls {
